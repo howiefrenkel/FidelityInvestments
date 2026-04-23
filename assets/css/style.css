@@ -1,0 +1,344 @@
+/*
+ * Stylesheet for the Fidelity Investments Canada demo site.
+ *
+ * Colours and layout have been chosen to evoke the look of the public fidelity.ca
+ * investment pages without replicating proprietary designs exactly. A clear
+ * disclaimer banner and modified logo differentiate this demo from the real site.
+ */
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.5;
+  color: #333;
+  background: #f8f9fa;
+}
+
+/* Top banner to emphasise demo nature */
+.top-banner {
+  background: #f8f9fa;
+  color: #0a6444;
+  text-align: center;
+  padding: 0.5rem;
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+/* Header with logo and navigation */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1.5rem;
+  background: #ffffff;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+}
+
+.logo img {
+  height: 48px;
+  width: auto;
+}
+
+.nav {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav li {
+  margin-left: 1.2rem;
+}
+
+.nav a {
+  text-decoration: none;
+  color: #1f5885;
+  font-weight: bold;
+  padding: 0.5rem 0.2rem;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.2s;
+}
+
+
+.nav a:hover,
+.nav a:focus {
+  border-bottom-color: #1f5885;
+}
+
+
+.nav a.active {
+  border-bottom-color: #1f5885;
+  color: #1f5885;
+}
+
+/* Hero section */
+.hero {
+  position: relative;
+  height: 340px;
+  width: 100%;
+  background-size: cover;
+  background-position: center;
+  color: #ffffff;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  /* Lighten the dark overlay so hero images remain visible */
+  /* Further reduce the dark overlay to allow the hero images to show through while maintaining text contrast */
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.15) 0%, rgba(0, 0, 0, 0.3) 100%);
+}
+
+.hero h1 {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  margin: 0;
+  font-size: 2rem;
+  text-align: center;
+}
+
+/*
+ * Hero variants for each page
+ *
+ * Instead of using large image files for the hero background, these classes
+ * apply gradient backgrounds that complement the site's primary colour. Each
+ * page-specific class reuses the shared `.hero` base styles (height,
+ * positioning and overlay) defined above. Modify the colour stops below to
+ * adjust the look for individual sections if desired.
+ */
+/*
+ * Hero backgrounds
+ *
+ * Replace the earlier gradients with real imagery sourced from
+ * Wikimedia Commons to give each section a warm, human touch.  Each
+ * hero section uses a high‑resolution photo of happy people.  A
+ * semi‑transparent colour overlay is layered on top of the image to
+ * maintain legibility and tie the photos into the overall blue
+ * colour scheme.  Adjust the overlay opacity if text contrast needs
+ * tweaking.
+ */
+.hero-overview {
+  /* Group of diverse people */
+  background:
+    /* Apply a slightly lighter overlay so the underlying image remains visible */
+    /* Reduce overlay opacity further so the photo remains clearly visible */
+    linear-gradient(rgba(31, 88, 133, 0.4), rgba(25, 70, 106, 0.4)),
+    url('../images/hero_overview.jpg') center/cover no-repeat;
+}
+
+.hero-etfs {
+  /* Young people enjoying a campfire */
+  background:
+    /* Lighter overlay so the campfire scene remains visible */
+    /* Reduce overlay opacity further so the campfire photo remains clearly visible */
+    linear-gradient(rgba(31, 88, 133, 0.4), rgba(34, 93, 143, 0.4)),
+    url('../images/hero_etfs.jpg') center/cover no-repeat;
+}
+
+.hero-mutuals {
+  /* Happy business team */
+  background:
+    /* Lighter overlay so the happy team photo remains visible */
+    /* Reduce overlay opacity further so the happy business team photo remains clearly visible */
+    linear-gradient(rgba(31, 88, 133, 0.4), rgba(22, 78, 118, 0.4)),
+    url('../images/hero_mutuals.jpg') center/cover no-repeat;
+  /* Move the focal point of the image upward to better display faces */
+  background-position: center 20%;
+}
+
+/* Remove the additional dark overlay on the mutual funds hero so the image stays vibrant */
+.hero-mutuals::after {
+  background: none;
+}
+
+.hero-solutions {
+  /* Smiling businesspeople crossing the street */
+  background:
+    /* Lighter overlay so the smiling businesspeople remain visible */
+    /* Reduce overlay opacity further so the street scene remains clearly visible */
+    linear-gradient(rgba(31, 88, 133, 0.4), rgba(33, 79, 117, 0.4)),
+    url('../images/hero_solutions.jpg') center/cover no-repeat;
+  /* Move the focal point down a bit to better frame the people crossing the street */
+  background-position: center 30%;
+}
+
+/* Remove the additional dark overlay on the solutions hero to reveal the image */
+.hero-solutions::after {
+  background: none;
+}
+
+.hero-performance {
+  /* Portrait of a smiling woman with a phone */
+  background:
+    /* Lighter overlay so the portrait remains visible */
+    /* Reduce overlay opacity further so the portrait remains clearly visible */
+    /* Reduce overlay opacity further so the portrait remains clearly visible */
+    linear-gradient(rgba(31, 88, 133, 0.4), rgba(18, 63, 102, 0.4)),
+    url('../images/hero_performance.jpg') center/cover no-repeat;
+  /* Position the image so the subject's face is clearly in view */
+  background-position: center 30%;
+}
+
+/* Remove the additional dark overlay on the performance hero to reveal the image */
+.hero-performance::after {
+  background: none;
+}
+
+/* Content container */
+.content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+/* Card grid for categories */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.1s ease-in-out, box-shadow 0.1s;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+.card h2 {
+  margin-top: 0;
+  color: #1f5885;
+  font-size: 1.2rem;
+}
+
+.card p {
+  flex-grow: 1;
+  margin-bottom: 1rem;
+  color: #555;
+  font-size: 0.9rem;
+}
+
+
+.card a {
+  align-self: flex-start;
+  text-decoration: none;
+  color: #ffffff;
+  background: #1f5885;
+  padding: 0.4rem 0.8rem;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  transition: background 0.2s;
+}
+
+.card a:hover {
+  background: #19466a;
+}
+
+/* Styles specific to the performance page */
+.search-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.search-bar input[type="text"] {
+  flex: 1 1 250px;
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 0.9rem;
+}
+
+.search-bar select {
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 0.9rem;
+}
+
+.watchlist {
+  margin-top: 2rem;
+}
+
+.watchlist h3 {
+  margin-bottom: 0.5rem;
+  color: #1f5885;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+th, td {
+  text-align: left;
+  padding: 0.6rem;
+  border-bottom: 1px solid #e0e0e0;
+  font-size: 0.85rem;
+}
+
+th {
+  background: #f2f5f4;
+  font-weight: bold;
+  color: #1f5885;
+}
+
+tr:hover {
+  background: #f8f9fa;
+}
+
+.watchlist-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  padding: 0.6rem;
+  margin-bottom: 0.5rem;
+  border-radius: 4px;
+}
+
+.watchlist-item button {
+  background: none;
+  border: none;
+  color: #c0392b;
+  cursor: pointer;
+  font-size: 1.1rem;
+}
+
+/* Footer */
+footer {
+  background: #ffffff;
+  padding: 1rem 1.5rem;
+  text-align: center;
+  font-size: 0.8rem;
+  color: #777;
+  border-top: 1px solid #e0e0e0;
+}

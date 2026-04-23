@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Price &amp; Performance – Fidelity Canada Demo</title>
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+  <body>
+    <!-- Demo banner -->
+    <div class="top-banner">FOR DEMO PURPOSES ONLY – This is a cloned site for demonstration and educational use only.</div>
+
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <a href="index.html"><img src="assets/images/fidelity_logo_demo.png" alt="Fidelity Investments Demo logo" /></a>
+      </div>
+      <ul class="nav">
+        <li><a href="index.html">Overview</a></li>
+        <li><a href="etfs.html">ETFs</a></li>
+        <li><a href="mutual-funds.html">Mutual Funds</a></li>
+        <li><a href="solutions.html">Solutions</a></li>
+        <li><a href="performance.html" class="active">Price &amp; Performance</a></li>
+      </ul>
+    </header>
+
+    <!-- Hero -->
+    <!--
+      The static performance screenshot has been removed. A gradient-based hero
+      class ensures the section reflects the site's colour palette without
+      depending on external images.
+    -->
+    <section class="hero hero-performance">
+      <h1>Price &amp; Performance Explorer</h1>
+    </section>
+
+    <main class="content">
+      <h2>Fund search &amp; watch list</h2>
+      <p>Use the search and filter options below to explore a fictional list of Fidelity funds. Add funds to your watch list and export your current view to CSV for further analysis. All fund names, prices and returns are placeholders and do not reflect real investments.</p>
+
+      <!-- Search and filter bar -->
+      <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="Search by fund name…" aria-label="Search by fund name" />
+        <select id="typeFilter" aria-label="Filter by type">
+          <option value="All">All Types</option>
+          <option value="ETF">ETF</option>
+          <option value="Mutual Fund">Mutual Fund</option>
+        </select>
+        <select id="categoryFilter" aria-label="Filter by category">
+          <option value="All">All Categories</option>
+          <option value="Fixed Income">Fixed Income</option>
+          <option value="Balanced">Balanced/Multi‑Asset</option>
+          <option value="Equity">Equity</option>
+          <option value="Alternative">Alternative</option>
+          <option value="Sustainable">Sustainable</option>
+          <option value="Digital">Digital Assets</option>
+        </select>
+        <button id="exportBtn">Export CSV</button>
+      </div>
+
+      <!-- Data table -->
+      <table id="fundTable" aria-describedby="tableDescription">
+        <caption id="tableDescription" style="position:absolute;left:-9999px;">Table listing fictional funds with columns for name, type, category, price, year‑to‑date return and an action button to add to the watch list.</caption>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Type</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>YTD Return</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="fundTableBody">
+          <!-- Rows populated by JavaScript -->
+        </tbody>
+      </table>
+
+      <!-- Watch list -->
+      <div class="watchlist">
+        <h3>Your Watch List</h3>
+        <div id="watchListContainer">
+          <p>No funds have been added to your watch list yet.</p>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      &copy; 2026 Fidelity Investments Canada ULC (Demo). All rights reserved. This page is for demonstration purposes only.
+    </footer>
+
+    <script src="assets/js/performance.js"></script>
+  </body>
+</html>
